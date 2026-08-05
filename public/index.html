@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CareLens Health LLM</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">CL</div>
+        <div>
+          <p class="eyebrow">CareLens Health LLM</p>
+          <h1>Diagnosis support, disease risk, medicine safety, and diet planning</h1>
+        </div>
+      </div>
+      <div class="model-pill" id="modelPill">Local safety engine</div>
+    </header>
+
+    <main class="workspace">
+      <section class="intake-panel" aria-labelledby="intake-title">
+        <div class="visual-strip">
+          <img src="/assets/clinical-consultation.png" alt="Clinician and patient reviewing health information together">
+          <div class="visual-copy">
+            <p class="eyebrow">Not a substitute for clinical care</p>
+            <h2 id="intake-title">Health Assessment</h2>
+            <p>For emergencies, call local emergency services immediately. In the U.S., call 911.</p>
+          </div>
+        </div>
+
+        <form id="assessmentForm" class="assessment-form">
+          <fieldset>
+            <legend>Patient Basics</legend>
+            <div class="form-grid three">
+              <label>
+                Age
+                <input name="age" type="number" min="0" max="120" placeholder="35">
+              </label>
+              <label>
+                Sex
+                <select name="sex">
+                  <option value="">Select</option>
+                  <option>Female</option>
+                  <option>Male</option>
+                  <option>Intersex</option>
+                  <option>Prefer not to say</option>
+                </select>
+              </label>
+              <label>
+                Pregnancy
+                <select name="pregnancy">
+                  <option value="">Not applicable / unknown</option>
+                  <option>Pregnant</option>
+                  <option>Possibly pregnant</option>
+                  <option>Postpartum</option>
+                  <option>Not pregnant</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Symptoms</legend>
+            <label>
+              Main symptoms
+              <textarea name="symptoms" rows="5" placeholder="Example: fever, sore throat, cough, body aches for two days"></textarea>
+            </label>
+            <div class="form-grid two">
+              <label>
+                Duration
+                <input name="duration" type="text" placeholder="2 days">
+              </label>
+              <label class="range-label">
+                Severity <span id="severityValue">5</span>/10
+                <input name="severity" id="severityInput" type="range" min="1" max="10" value="5">
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Vitals</legend>
+            <div class="form-grid five">
+              <label>
+                Temp
+                <input name="temperature" type="text" placeholder="101 F">
+              </label>
+              <label>
+                Heart rate
+                <input name="heartRate" type="text" placeholder="82">
+              </label>
+              <label>
+                BP
+                <input name="bloodPressure" type="text" placeholder="120/80">
+              </label>
+              <label>
+                Glucose
+                <input name="glucose" type="text" placeholder="mg/dL">
+              </label>
+              <label>
+                O2 %
+                <input name="oxygen" type="text" placeholder="98">
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Medicine And Food Context</legend>
+            <div class="form-grid two">
+              <label>
+                Current medicines
+                <textarea name="currentMedicines" rows="3" placeholder="Prescription, OTC, supplements"></textarea>
+              </label>
+              <label>
+                Allergies
+                <textarea name="allergies" rows="3" placeholder="Medicine or food allergies"></textarea>
+              </label>
+              <label>
+                Chronic conditions
+                <textarea name="chronicConditions" rows="3" placeholder="Diabetes, asthma, kidney disease, etc."></textarea>
+              </label>
+              <label>
+                Diet preference
+                <textarea name="dietPreference" rows="3" placeholder="Vegetarian, low sodium, halal, gluten-free, etc."></textarea>
+              </label>
+            </div>
+            <label>
+              Health goal
+              <input name="goals" type="text" placeholder="Recover from illness, weight loss, blood sugar control, heart health">
+            </label>
+          </fieldset>
+
+          <div class="actions">
+            <button class="primary-button" type="submit">
+              <span aria-hidden="true">+</span>
+              Analyze Health Notes
+            </button>
+            <button class="ghost-button" type="button" id="demoButton">Load Demo</button>
+            <button class="ghost-button" type="reset">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="results-panel" aria-live="polite" aria-labelledby="results-title">
+        <div class="results-header">
+          <div>
+            <p class="eyebrow">Assessment Output</p>
+            <h2 id="results-title">Clinical Support View</h2>
+          </div>
+          <span class="urgency-chip neutral" id="urgencyChip">Waiting</span>
+        </div>
+
+        <div id="resultsContent" class="results-content empty-state">
+          <h3>No assessment yet</h3>
+          <p>Enter symptoms, vitals, medicines, allergies, and diet context to generate a safety-first assessment.</p>
+          <div class="empty-grid">
+            <span>Emergency triage</span>
+            <span>Possible conditions</span>
+            <span>Medicine cautions</span>
+            <span>Food and diet</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="safety-footer">
+      <strong>Safety:</strong> This app is educational decision support only. It does not diagnose, prescribe, or replace a licensed clinician.
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
